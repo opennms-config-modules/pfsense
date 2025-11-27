@@ -1,42 +1,4 @@
-<?xml version="1.0"?>
-<datacollection-group xmlns="https://xmlns.opennms.org/xsd/config/datacollection" name="pfSense">
-
-    <resourceType name="pfIfIfIndex" label="pfSense Interface" resourceLabel="${pfIfIfDescr}">
-        <persistenceSelectorStrategy class="org.opennms.netmgt.collection.support.PersistAllSelectorStrategy"/>
-        <storageStrategy class="org.opennms.netmgt.dao.support.SiblingColumnStorageStrategy">
-            <parameter key="sibling-column-name" value="pfIfIfDescr"/>
-        </storageStrategy>
-    </resourceType>
-
-    <resourceType name="pfTablesTblIndex" label="pfSense PF Table" resourceLabel="${pftTblDescr}">
-        <persistenceSelectorStrategy class="org.opennms.netmgt.collection.support.PersistAllSelectorStrategy"/>
-        <storageStrategy class="org.opennms.netmgt.dao.support.SiblingColumnStorageStrategy">
-            <parameter key="sibling-column-name" value="pftTblDescr"/>
-        </storageStrategy>
-    </resourceType>
-
-    <resourceType name="pfLabelsLblIndex" label="pfSense PF Label" resourceLabel="${pfLabelsLblName}">
-        <persistenceSelectorStrategy class="org.opennms.netmgt.collection.support.PersistAllSelectorStrategy"/>
-        <storageStrategy class="org.opennms.netmgt.dao.support.SiblingColumnStorageStrategy">
-            <parameter key="sibling-column-name" value="pfLabelsLblName"/>
-        </storageStrategy>
-    </resourceType>
-
-    <resourceType name="hrStorageFBSD" label="Storage (FreeBSD, MIB-2 Host Resources)"
-                  resourceLabel="${hrStorageDescr}">
-        <persistenceSelectorStrategy class="org.opennms.netmgt.collectd.PersistRegexSelectorStrategy">
-            <parameter key="match-expression" value="not(#hrStorageDescr matches '^(MALLOC|UMA):.*')"/>
-        </persistenceSelectorStrategy>
-        <storageStrategy class="org.opennms.netmgt.dao.support.SiblingColumnStorageStrategy">
-            <parameter key="sibling-column-name" value="hrStorageDescr"/>
-            <parameter key="replace-first" value="s/^-$/_root_fs/"/>
-            <parameter key="replace-all" value="s/^-//"/>
-            <parameter key="replace-all" value="s/\s//"/>
-            <parameter key="replace-all" value="s/:\\.*//"/>
-        </storageStrategy>
-    </resourceType>
-
-    <!-- pfSense MIBs -->
+<datacollection-group xmlns="http://xmlns.opennms.org/xsd/config/datacollection" name="pfSense">
     <group name="pfsense-system-scalars" ifType="ignore">
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.2.1" instance="0" alias="pfCounterMatch" type="counter"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.2.2" instance="0" alias="pfCounterBadOffset" type="counter"/>
@@ -45,21 +7,18 @@
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.2.5" instance="0" alias="pfCounterNormalize" type="counter"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.2.6" instance="0" alias="pfCounterMemDrop" type="counter"/>
     </group>
-
     <group name="pfsense-statetable-scalars" ifType="ignore">
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.3.1" instance="0" alias="pfStateTblCount" type="gauge"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.3.2" instance="0" alias="pfStateTblSearches" type="counter"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.3.3" instance="0" alias="pfStateTblInserts" type="counter"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.3.4" instance="0" alias="pfStateTblRemovals" type="counter"/>
     </group>
-
     <group name="pfsense-srcnode-scalars" ifType="ignore">
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.4.1" instance="0" alias="pfSrcNodesCount" type="gauge"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.4.2" instance="0" alias="pfSrcNodesSearches" type="counter"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.4.3" instance="0" alias="pfSrcNodesInserts" type="counter"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.4.4" instance="0" alias="pfSrcNodesRemovals" type="counter"/>
     </group>
-
     <group name="pfsense-pfinterfaces" ifType="all">
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.8.2.1.2" instance="pfIfIfIndex" alias="pfIfIfDescr" type="string"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.8.2.1.5" instance="pfIfIfIndex" alias="pfIfIfRefsState" type="gauge"/>
@@ -97,7 +56,6 @@
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.8.2.1.22" instance="pfIfIfIndex" alias="pfIfIf6PktsOutBlk"
                 type="counter"/>
     </group>
-
     <group name="pfsense-pftables" ifType="all">
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.9.2.1.2" instance="pfTablesTblIndex" alias="pftTblDescr" type="string"/>
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.9.2.1.3" instance="pfTablesTblIndex" alias="pftTblCount" type="gauge"/>
@@ -134,7 +92,6 @@
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.9.2.1.20" instance="pfTablesTblIndex" alias="pftTblPktsOutXPass"
                 type="counter"/>
     </group>
-
     <group name="pfsense-labels" ifType="all">
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.11.2.1.2" instance="pfLabelsLblIndex" alias="pfLabelsLblName"
                 type="string"/>
@@ -149,7 +106,6 @@
         <mibObj oid=".1.3.6.1.4.1.12325.1.200.1.11.2.1.7" instance="pfLabelsLblIndex" alias="pfLabelsLblPktsOut"
                 type="counter"/>
     </group>
-
     <systemDef name="pfSense">
         <sysoidMask>.1.3.6.1.4.1.12325.1.1.</sysoidMask>
         <collect>
@@ -158,8 +114,7 @@
             <includeGroup>pfsense-srcnode-scalars</includeGroup>
             <includeGroup>pfsense-pfinterfaces</includeGroup>
             <includeGroup>pfsense-pftables</includeGroup>
-            <!-- Omitting labels since I have no way to test on my instance -->
-            <!-- <includeGroup>pfsense-labels</includeGroup> -->
+            <includeGroup>pfsense-labels</includeGroup>
         </collect>
     </systemDef>
 </datacollection-group>

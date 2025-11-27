@@ -1,0 +1,33 @@
+<resource-types>
+    <resourceType name="pfIfIfIndex" label="pfSense Interface" resourceLabel="${pfIfIfDescr}">
+        <persistenceSelectorStrategy class="org.opennms.netmgt.collection.support.PersistAllSelectorStrategy"/>
+        <storageStrategy class="org.opennms.netmgt.dao.support.SiblingColumnStorageStrategy">
+            <parameter key="sibling-column-name" value="pfIfIfDescr"/>
+        </storageStrategy>
+    </resourceType>
+    <resourceType name="pfTablesTblIndex" label="pfSense PF Table" resourceLabel="${pftTblDescr}">
+        <persistenceSelectorStrategy class="org.opennms.netmgt.collection.support.PersistAllSelectorStrategy"/>
+        <storageStrategy class="org.opennms.netmgt.dao.support.SiblingColumnStorageStrategy">
+            <parameter key="sibling-column-name" value="pftTblDescr"/>
+        </storageStrategy>
+    </resourceType>
+    <resourceType name="pfLabelsLblIndex" label="pfSense PF Label" resourceLabel="${pfLabelsLblName}">
+        <persistenceSelectorStrategy class="org.opennms.netmgt.collection.support.PersistAllSelectorStrategy"/>
+        <storageStrategy class="org.opennms.netmgt.dao.support.SiblingColumnStorageStrategy">
+            <parameter key="sibling-column-name" value="pfLabelsLblName"/>
+        </storageStrategy>
+    </resourceType>
+    <resourceType name="hrStorageFBSD" label="Storage (FreeBSD, MIB-2 Host Resources)"
+                  resourceLabel="${hrStorageDescr}">
+        <persistenceSelectorStrategy class="org.opennms.netmgt.collectd.PersistRegexSelectorStrategy">
+            <parameter key="match-expression" value="not(#hrStorageDescr matches '^(MALLOC|UMA):.*')"/>
+        </persistenceSelectorStrategy>
+        <storageStrategy class="org.opennms.netmgt.dao.support.SiblingColumnStorageStrategy">
+            <parameter key="sibling-column-name" value="hrStorageDescr"/>
+            <parameter key="replace-first" value="s/^-$/_root_fs/"/>
+            <parameter key="replace-all" value="s/^-//"/>
+            <parameter key="replace-all" value="s/\s//"/>
+            <parameter key="replace-all" value="s/:\\.*//"/>
+        </storageStrategy>
+    </resourceType>
+</resource-types>
